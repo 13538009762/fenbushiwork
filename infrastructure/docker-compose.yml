@@ -1,0 +1,65 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: ddl_mysql
+    ports:
+      - "3307:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=123456
+      - MYSQL_DATABASE=voting_dapp
+      - TZ=Asia/Shanghai
+    volumes:
+      - ./mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - mysql-data:/var/lib/mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+  redis:
+    image: redis:7.0
+    container_name: ddl_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes
+
+  zookeeper:
+    image: wurstmeister/zookeeper:latest
+    container_name: ddl_zookeeper
+    # Do not expose to host to avoid port 2181 conflict
+
+  kafka:
+    image: wurstmeister/kafka:latest
+    container_name: ddl_kafka
+    ports:
+      - "9093:9093"
+    environment:
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://127.0.0.1:9093
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_CREATE_TOPICS: "block-mined-topic:1:1,create-proposal-topic:1:1"
+    depends_on:
+      - zookeeper
+
+  nacos:
+    image: nacos/nacos-server:v2.2.3
+    container_name: ddl_nacos
+    ports:
+      - "8848:8848"
+      - "9848:9848"
+    environment:
+      - PREFER_HOST_MODE=hostname
+      - MODE=standalone
+      - JVM_XMS=256m
+      - JVM_XMX=256m
+      - JVM_XMN=128m
+
+  ganache:
+    image: trufflesuite/ganache-cli:latest
+    container_name: ddl_ganache
+    ports:
+      - "8545:8545"
+    command: -d -m "candy maple cake sugar pudding cream honey rich smooth crumble sweet treat" --networkId 1337
+
+volumes:
+  mysql-data:
+  redis-data:
