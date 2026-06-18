@@ -14,7 +14,7 @@
       <!-- Sidebar -->
       <el-aside :width="isCollapse ? '64px' : '220px'" class="app-sidebar">
         <div class="sidebar-logo">
-          <div class="logo-icon">NV</div>
+          <img src="/logo.png" class="logo-img" alt="Logo" />
           <transition name="fade-slide">
             <span v-if="!isCollapse" class="logo-text">NovaVote</span>
           </transition>
@@ -201,19 +201,11 @@ onBeforeUnmount(() => {
   overflow: hidden;
 }
 
-.logo-icon {
+.logo-img {
   width: 32px;
   height: 32px;
   min-width: 32px;
-  background: linear-gradient(135deg, #a78bfa, #7c3aed);
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-weight: 800;
-  font-size: 12px;
-  font-family: 'Outfit', sans-serif;
+  object-fit: contain;
 }
 
 .logo-text {

@@ -3,7 +3,7 @@
     <!-- Top Navigation -->
     <div class="top-nav">
       <div class="logo-section">
-        <img src="/favicon.png" class="app-logo" alt="Logo" />
+        <img src="/logo.png" class="app-logo" alt="Logo" />
         <div class="logo-text">
           <span class="brand">NovaVote</span>
           <span class="divider">|</span>

@@ -72,12 +72,12 @@
           </el-button>
         </div>
 
-        <el-divider>当前白名单（{{ whitelist.filter(w => w.isActive).length }} 人有效）</el-divider>
+        <el-divider>当前白名单（{{ activeWhitelist.length }} 人）</el-divider>
 
         <div v-if="loadingWhitelist" class="loading-state-sm">
           <el-skeleton :rows="3" animated />
         </div>
-        <el-table v-else :data="whitelist" stripe style="width: 100%">
+        <el-table v-else :data="activeWhitelist" stripe style="width: 100%">
           <el-table-column label="#" type="index" width="50" />
           <el-table-column prop="address" label="钱包地址">
             <template #default="{ row }">
@@ -119,7 +119,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import { ElMessage } from 'element-plus'
 import axios from 'axios'
 import {
@@ -129,6 +129,7 @@ import {
 const voterAddress = ref('')
 const isManaging = ref('')
 const whitelist = ref([])
+const activeWhitelist = computed(() => whitelist.value.filter(w => w.isActive))
 const loadingWhitelist = ref(false)
 const users = ref([])
 
